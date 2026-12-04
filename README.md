@@ -2,6 +2,8 @@
 
 制作毛选与历史题材的 9:16 图解短视频，涵盖选题、分镜、封面和 Remotion 制作。成片示例见抖音「我从群众中来」（38881442350）。
 
+<img src="assets/cover-example.png" alt="溥仪 1959 年获特赦短视频封面" width="300">
+
 ## 使用
 
 把仓库放到 `~/.claude/skills/mao-video-director/`，在 Claude Code 中输入 `/mao-video-director`。详见 [SKILL.md](SKILL.md)。
