@@ -21,10 +21,11 @@ description: 端到端导演并制作《读毛选悟人生》《用毛选》《�
 | **《用毛选》** | 职场/人际痛点或社会热点/数据争议 → 用毛选方法论一刀拆透本质 | [series-yong-maoxuan.md](references/series-yong-maoxuan.md) |
 | **《专题特辑》** | 宏大人物传记、重大历史节点、地缘或长跨度空间演变 | [series-special.md](references/series-special.md) |
 | **风格约束、表现形式与一镜到底** | 3 套视觉风格红线、5 大表现形式选型、一镜到底三大流派、防 PPT 质感 | [visual-forms-and-onetake.md](references/visual-forms-and-onetake.md) |
+| **一镜到底版画长卷黄金规范** | 6 大锁死版式选型、4 条数字红线、2 条反面清单、`Main.tsx` 长卷架构 | [neon-golden-standard.md](references/neon-golden-standard.md) |
 | **高级感微工艺手册** | 三档线条粗细、版画硬投影与留白率、角色字体与 `tabular-nums`、动效语义词典 | [craft-design-system.md](references/craft-design-system.md) |
 | **钩子与母题设计库** | 设计 0–5s 钩子、Match Cut 母题变形、回收升华、避雷红线 | [viral-playbook.md](references/viral-playbook.md) |
 | **单集与系列封面制作** | 3:4 / 9:16 / 16:9 封面五段式构图、三系列主页统一识别规范、一键出图 | [cover-design.md](references/cover-design.md)<br>[templates/cover.tsx](templates/cover.tsx) |
-| **Remotion 工程与脚本模板** | 1080×1920 安全区、单源 `script.py`（含 `compliance_lint`）、火山引擎刘飞 2.0 配音、`kit.tsx` | [engineering-remotion.md](references/engineering-remotion.md)<br>[templates/script.py](templates/script.py)<br>[templates/volc_tts.py](templates/volc_tts.py)<br>[templates/kit.tsx](templates/kit.tsx) |
+| **Remotion 工程与脚本模板** | 1080×1920 安全区、单源 `script.py`、长卷 6 大版式与 SVG 器物库、场景代码体检 | [engineering-remotion.md](references/engineering-remotion.md)<br>[templates/script.py](templates/script.py)<br>[templates/volc_tts.py](templates/volc_tts.py)<br>[templates/kit.tsx](templates/kit.tsx)<br>[templates/scroll_base.tsx](templates/scroll_base.tsx)<br>[templates/motifs.tsx](templates/motifs.tsx)<br>[templates/lint_scenes.py](templates/lint_scenes.py) |
 
 > **环境自适应规则（保证零依赖可移植）**：
 > - **组件与封面底座**：新工程默认直接复制本 Skill 内置的 [templates/script.py](templates/script.py)、[templates/kit.tsx](templates/kit.tsx) 与 [templates/cover.tsx](templates/cover.tsx) 起步；若当前工作区恰好存在更丰富的本地组件库（如 `通用组件/`），可按需叠加引用。
@@ -48,7 +49,7 @@ description: 端到端导演并制作《读毛选悟人生》《用毛选》《�
 6. **单一视觉母题 + 优先一镜到底**：每部片只选 **1 个核心视觉物体/空间**，优先采用“世界大画布漫游 / 母题连续变形 / 穿镜缩放”一镜到底语法，消除生硬切屏导致的流失。
 7. **0–5 秒必须有未闭环悬念或动作**：严禁从“某年某月某日某地召开会议”平铺直叙；`hook` 句在第 0 帧即须完整可读并兼作首帧封面。
 8. **把升华“挣出来”**：高潮金句前必须经过“事实/代价/矛盾推演”并设 **0.6s–1.6s 静音/停顿留白**；结尾必须**回收开场悬念或完成未闭环动作**。
-9. **画面演器物，字幕讲道理**：图形与字绝对不能重叠，默认一镜到底；中央母题舞台严禁堆砌长句文字卡片，舞台内仅留 `2–6` 字锚点标签/数字/印章，主体用有物理动效的宣纸版画器物与隐喻图形叙事。
+9. **画面演器物，字幕讲道理（4 条数字红线）**：图形与字绝对不能重叠，默认一镜到底；正文版面**优先选用 [templates/scroll_base.tsx](templates/scroll_base.tsx) 中的 6 大锁死版式与 [templates/motifs.tsx](templates/motifs.tsx) 器物库**（详见 [neon-golden-standard.md](references/neon-golden-standard.md)），并严格遵守：① 单卡内标签总字数 `≤ 18 字`（锚点 `2–6` 字）；② 卡片内所有字号 `≥ 22px`（HUD 次要文字 `≥ 20px`）；③ 单卡子块 `≤ 3` 个且边框嵌套 `≤ 2` 层；④ 1 卡 1 主器物（占舞台 50%–65%），严禁堆砌思维导图式多框+小字+多箭头，且必须按幕拆分到 `src/scenes/*Station.tsx`。
 10. **口播与字幕严禁脱节**：`say=` 仅用于多音字/数字读音标注（如 `001→零零一`），不得出现第一幕只挂短标题、漏显口播全文或两者字数/内容脱节的情况。
 11. **去除 AI 味**：不要说“这本账”、“账不对”这种 AI 味表达，多用“同志，”等贴近语境的口语开篇。
 
@@ -81,9 +82,9 @@ description: 端到端导演并制作《读毛选悟人生》《用毛选》《�
 4. 口播模式下完成 TTS 多音字 `say=` 校对与实际音频时长回写。
 
 ### Phase 5：Remotion 工程与封面实现
-1. 复制 [templates/script.py](templates/script.py)、[templates/kit.tsx](templates/kit.tsx)、[templates/cover.tsx](templates/cover.tsx) 到新工程，运行 `python3 script/script.py` 通过自动合规 `compliance_lint` 检查。
-2. 一镜到底场景使用 `<Camera>` + 视口裁剪（culling）；路径生长使用 `<Draw>`、计数使用 `<Count>`、背景叠加 `<Backdrop />` 消除静态 PPT 感。
-3. 严守单字 `blur` 禁令、汇文明朝体 `HWfix`、首帧可读与地图审图红线。
+1. 复制 [templates/script.py](templates/script.py)、[templates/kit.tsx](templates/kit.tsx)、[templates/scroll_base.tsx](templates/scroll_base.tsx)、[templates/motifs.tsx](templates/motifs.tsx)、[templates/cover.tsx](templates/cover.tsx) 与 [templates/lint_scenes.py](templates/lint_scenes.py) 到新工程，运行 `python3 script/script.py` 通过自动合规 `compliance_lint` 检查。
+2. 严格按幕拆分 `src/scenes/*Station.tsx`（≥ 3 个独立站文件），在 [templates/scroll_base.tsx](templates/scroll_base.tsx) 的 6 大版式（`TriptychCard` / `SplitCompare` / `StampNotice` / `MatrixGrid` / `DiagramStage` / `ClimaxStation`）与 `WorldSpine` 上填空实现，搭配 `<Camera>` + 视口裁剪（`inView`）、`<Draw>`、`<Count>` 与 `<Backdrop />`。
+3. 严守单字 `blur` 禁令、汇文明朝体 `HWfix`、首帧可读与地图审图红线，并在抽帧前先运行 **`python3 script/lint_scenes.py`** 确保场景拆分、字号（`>= 20px`）与边框密度全通过。
 4. 全量渲染前先输出 **抽帧接触表（12–16 帧）+ 抖音 UI 遮挡预检图**，并一键导出 `Cover34`（主封面）与 `Cover916`。
 
 ### Phase 6：三道审校与成片质检闸门（交付前必过）
@@ -92,4 +93,4 @@ description: 端到端导演并制作《读毛选悟人生》《用毛选》《�
 | :--- | :--- | :--- |
 | **闸门 A：对内原文与史实核对（`CHECK`）** | 优先核对本地语料库；无本地语料时联网核对权威原文或由用户确认 | 凡 `「」` 内毛选引文必须**逐字一致**；保留原文括注；不混用常住/户籍或不同年份数据 |
 | **闸门 B：抖音社区公约、zz 脱敏与版权红线** | 核查 [douyin-compliance.md](references/douyin-compliance.md) + `compliance_lint` 输出 + 封面 OCR | 无 zz 敏感点名与影射；全片 `《》` ≤ 2 次（推荐 0–1 次）、单条直引 ≤ 35 字、直引占比 ≤ 20%；无群体对立/绝望收尾；地图完整且不冒用审图号 |
-| **闸门 C：抽帧、封面与声画终检** | 检查接触表 + 抖音 UI 遮挡图 + 封面缩略图 + 音频混音 | 0 帧与 `3:4` 封面小屏一眼可读；无单字 blur 崩溃/字体发糊；无内容入遮挡区；`hero=1` 无重复；配乐 Ducking 干净且高潮前彻底静音 |
+| **闸门 C：抽帧、封面与声画终检** | 读取 `contact-sheet.png` + 抖音 UI 遮挡图 + 封面缩略图 + 音频混音，**必须逐条回答 4 问**：<br>1. 任意一帧卡片字是否比字幕小或塞满 >3 个子框？<br>2. 印章/文字/箭头是否压边框或重叠？<br>3. 连续 3 帧是否几乎静止或全片元素过于单一？<br>4. 高潮前是否有干净留白帧、高潮帧是否有居中视觉锤？ | 4 问必须全部通过（任一不通过须先改代码重出接触表）；0 帧与 `3:4` 封面小屏一眼可读；无单字 blur 崩溃/字体发糊；无内容入遮挡区；`hero=1` 无重复；配乐 Ducking 干净且高潮前彻底静音 |
